@@ -8,6 +8,7 @@ _S3_FIELDS = {'background': 'background_url'}
 
 class IsdPhotoboothTheme(models.Model):
     _name = 'isd.photobooth.theme'
+    _inherit = 'isd.photobooth.asset.mixin'
     _description = 'Photo Booth Theme'
     _order = 'name'
 
@@ -16,6 +17,11 @@ class IsdPhotoboothTheme(models.Model):
     background_filename = fields.Char('Background Filename')
     background_url = fields.Char('Background URL', help='External background URL')
     active = fields.Boolean('Active', default=True)
+    photobooth_line_ids = fields.One2many(
+        'isd.photobooth.theme.line', 'theme_id', string='Photo Booths')
+
+    def _get_photobooths(self):
+        return self.sudo().photobooth_line_ids.photobooth_id
 
     @api.model_create_multi
     def create(self, vals_list):

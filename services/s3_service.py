@@ -1,15 +1,21 @@
 # -*- coding: utf-8 -*-
 
 import hashlib
+import io
 import logging
 import os
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 
 _logger = logging.getLogger(__name__)
 
 _PARAM_PREFIX = 'isd_photobooth.s3_'
 _MEDIA_PARAM_PREFIX = 'isd_media.s3_'
+
+# Photos and videos of a customer are kept 3 days
+MEDIA_LIFETIME = 60 * 60 * 24 * 3
 
 
 def _p(env, key, default=''):
@@ -96,45 +102,45 @@ class PhotoboothS3Service:
         Returns:
             str: Public URL of the uploaded file.
         """
-        import tempfile
+        return self._uploader(expires_in)(file_data, file_name, mime_type)
+
+    def _uploader(self, expires_in=None):
+        """A function that uploads one file.
+
+        It uses the settings read here and no longer the Odoo environment, so
+        it can run in threads.
+        """
         client = self._get_client()
         bucket = self._get_bucket()
+        url_base = self._build_url('')
+        prefix = 'temp/transactions/media' if expires_in else 'media'
 
-        if expires_in:
-            key = self._generate_key('temp/transactions/media', file_name)
-        else:
-            key = self._generate_key('media', file_name)
+        def upload(file_data, file_name, mime_type):
+            key = self._generate_key(prefix, file_name)
+            extra_args = {'ContentType': mime_type, 'ACL': 'public-read'}
+            if expires_in:
+                extra_args['Expires'] = (
+                    datetime.now(timezone.utc) + timedelta(seconds=expires_in))
+                extra_args['Tagging'] = 'auto-expire=true'
+            client.upload_fileobj(
+                io.BytesIO(file_data), bucket, key, ExtraArgs=extra_args)
+            _logger.info(
+                "Photobooth S3: uploaded %s (%s, %d bytes, expires_in=%s)",
+                key, mime_type, len(file_data), expires_in,
+            )
+            return url_base + key
 
-        extra_args = {
-            'ContentType': mime_type,
-            'ACL': 'public-read',
-        }
+        return upload
 
-        if expires_in:
-            from datetime import datetime, timedelta, timezone
-            extra_args['Expires'] = datetime.now(timezone.utc) + timedelta(seconds=expires_in)
-            extra_args['Tagging'] = 'auto-expire=true'
+    def upload_transaction_medias(self, files):
+        """Upload [(data, name, mime type)] together, with 3-day expiry.
 
-        tmp_path = None
-        try:
-            with tempfile.NamedTemporaryFile(delete=False) as tmp:
-                tmp.write(file_data)
-                tmp_path = tmp.name
-            client.upload_file(tmp_path, bucket, key, ExtraArgs=extra_args)
-        finally:
-            if tmp_path and os.path.exists(tmp_path):
-                os.unlink(tmp_path)
-
-        url = self._build_url(key)
-        _logger.info(
-            "Photobooth S3: uploaded %s (%s, %d bytes, expires_in=%s)",
-            key, mime_type, len(file_data), expires_in,
-        )
-        return url
-
-    def upload_transaction_media(self, file_data, file_name, mime_type):
-        """Upload transaction media with 3-day expiry."""
-        return self.upload_media(file_data, file_name, mime_type, expires_in=60 * 60 * 24 * 3)
+        One after the other, a dozen original photos would outlast the time
+        limit of the worker. Returns the URLs in the same order.
+        """
+        upload = self._uploader(MEDIA_LIFETIME)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            return list(pool.map(lambda file: upload(*file), files))
 
     def upload_asset(self, file_data, file_name, mime_type):
         """Upload a permanent asset (backgrounds, layouts, etc.)."""

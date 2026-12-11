@@ -1,6 +1,6 @@
 {
     'name': 'ISD PhotoBooth',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'category': 'ISD Modules',
     'summary': 'Photo Booth Management System',
     'author': 'IntelliSync Data',
@@ -14,6 +14,7 @@
         'views/isd_photobooth_background_views.xml',
         'views/isd_photobooth_theme_views.xml',
         'views/isd_photobooth_layout_views.xml',
+        'wizard/isd_photobooth_layout_import_views.xml',
         'views/isd_photobooth_layout_system_type_views.xml',
         'views/isd_photobooth_views.xml',
         'views/isd_photobooth_transaction_views.xml',
@@ -32,6 +33,7 @@
             'isd_photobooth/static/src/js/api_reference.js',
         ],
     },
+    'post_init_hook': 'post_init_hook',
     'installable': True,
     'application': True,
     'auto_install': False,

@@ -18,6 +18,14 @@ msgstr ""
 
 #. module: isd_photobooth
 #: model:ir.model,name:isd_photobooth.model_isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__photobooth_id
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__photobooth_id
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__photobooth_id
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__photobooth_id
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__photo_app_id
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Photo Booth"
 msgstr "Photo Booth"
 
@@ -88,6 +96,8 @@ msgstr "Phiên bản ứng dụng Photobooth"
 
 #. module: isd_photobooth
 #: model:ir.module.category,name:isd_photobooth.module_category_isd_photobooth
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_root
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
 msgid "ISD PhotoBooth"
 msgstr "ISD PhotoBooth"
 
@@ -107,143 +117,69 @@ msgid "Super Admin"
 msgstr "Quản trị viên cao cấp"
 
 #. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_super_admin
-msgid "PhotoBooth: Super Admin - All"
-msgstr "PhotoBooth: Quản trị viên cao cấp - Tất cả"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_group_super_admin
-msgid "PhotoBooth Group: Super Admin - All"
-msgstr "Nhóm PhotoBooth: Quản trị viên cao cấp - Tất cả"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_layout_super_admin
-msgid "PhotoBooth Layout: Super Admin - All"
-msgstr "Bố cục PhotoBooth: Quản trị viên cao cấp - Tất cả"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_franchise
-msgid "PhotoBooth: Franchise/Staff - Own Groups"
-msgstr "PhotoBooth: Đại lý/Nhân viên - Nhóm được quản lý"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_group_franchise
-msgid "PhotoBooth Group: Franchise/Staff - Own Groups"
-msgstr "Nhóm PhotoBooth: Đại lý/Nhân viên - Nhóm được quản lý"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_layout_all
-msgid "PhotoBooth Layout: All Users"
-msgstr "Bố cục PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_theme_all
-msgid "PhotoBooth Theme: All Users"
-msgstr "Chủ đề PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_background_all
-msgid "PhotoBooth Background: All Users"
-msgstr "Hình nền PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_layout_system_type_all
-msgid "PhotoBooth Layout System Type: All Users"
-msgstr "Loại hệ thống bố cục PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_layout_system_all
-msgid "PhotoBooth Layout System: All Users"
-msgstr "Hệ thống bố cục PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_layout_theme_all
-msgid "PhotoBooth Layout Theme: All Users"
-msgstr "Chủ đề bố cục PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_transaction_super_admin
-msgid "PhotoBooth Transaction: Super Admin - All"
-msgstr "Giao dịch PhotoBooth: Quản trị viên cao cấp - Tất cả"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_transaction_franchise
-msgid "PhotoBooth Transaction: Franchise/Staff - Own Groups"
-msgstr "Giao dịch PhotoBooth: Đại lý/Nhân viên - Nhóm được quản lý"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_promotion_all
-msgid "PhotoBooth Promotion: All Users"
-msgstr "Khuyến mãi PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_promo_code_all
-msgid "PhotoBooth Promo Code: All Users"
-msgstr "Mã khuyến mãi PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_audit_log_all
-msgid "PhotoBooth Audit Log: Super Admin"
-msgstr "Nhật ký PhotoBooth: Quản trị viên cao cấp"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_ticket_all
-msgid "PhotoBooth Ticket: All Users"
-msgstr "Phiếu hỗ trợ PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
-#: model:ir.rule,name:isd_photobooth.rule_photobooth_app_version_all
-msgid "PhotoBooth App Version: All Users"
-msgstr "Phiên bản ứng dụng PhotoBooth: Tất cả người dùng"
-
-#. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__name
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__name
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__name
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__name
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__name
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__name
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__name
 msgid "Name"
 msgstr "Tên"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__code
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__code
 msgid "Code"
 msgstr "Mã"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__status
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__status
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__status
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__status
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__status
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_app_version__status
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__status
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__status
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__status
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__status
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Status"
 msgstr "Trạng thái"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__pm_cash
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__cash
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Cash"
 msgstr "Tiền mặt"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__pm_free
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__free
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Free"
 msgstr "Miễn phí"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__pm_transfer
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__transfer
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Transfer"
 msgstr "Chuyển khoản"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__payment_method
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
 msgid "Payment Methods"
 msgstr "Phương thức thanh toán"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__dl_image
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__image
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__image
 msgid "Image"
 msgstr "Hình ảnh"
 
@@ -254,11 +190,13 @@ msgstr "Hình ảnh gốc"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__dl_video
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.photo_download_page
 msgid "Video"
 msgstr "Video"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__download_media_type
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
 msgid "Download Media Types"
 msgstr "Loại phương tiện tải về"
 
@@ -468,32 +406,43 @@ msgid "Group / Location"
 msgstr "Nhóm / Địa điểm"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__layout_ids
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
 #: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_layout
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__layout_line_ids
 #: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_layouts
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_list
 msgid "Layouts"
 msgstr "Bố cục"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__theme_ids
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_theme
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__theme_line_ids
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_themes
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_theme_list
 msgid "Themes"
 msgstr "Chủ đề"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__layout_system_type_ids
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_list
 msgid "Layout System Types"
 msgstr "Loại hệ thống bố cục"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__active
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__active
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__active
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__active
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__active
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__active
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__active
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__active
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__active
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__active
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__active
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_promotion__status__active
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__status__active
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Active"
 msgstr "Hoạt động"
 
@@ -510,57 +459,62 @@ msgstr "Chưa cài đặt"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth__status__installed
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_search
 msgid "Installed"
 msgstr "Đã cài đặt"
 
 #. module: isd_photobooth
-#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth__unique_code
+#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_unique_code
 msgid "Photo Booth code must be unique."
 msgstr "Mã Photo Booth phải là duy nhất."
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__description
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__description
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_form
 msgid "Description"
 msgstr "Mô tả"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__price
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__price
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__price
 msgid "Price"
 msgstr "Giá"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__image
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__image
-msgid "Image"
-msgstr "Hình ảnh"
-
-#. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__image_filename
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__image_filename
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__image_filename
 msgid "Image Filename"
 msgstr "Tên tệp hình ảnh"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__image_url
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__image_url
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__image_url
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__image_url
 msgid "Image URL"
 msgstr "URL hình ảnh"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__frame_type
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__frame_type
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__frame_type
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__frame_type
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
 msgid "Frame Type"
 msgstr "Loại khung"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__layout_type
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__layout_type
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
 msgid "Layout Type"
 msgstr "Loại bố cục"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__bg_color
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
 msgid "Background Colors"
 msgstr "Màu nền"
 
@@ -581,72 +535,19 @@ msgid "Layout Themes"
 msgstr "Chủ đề bố cục"
 
 #. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__frame_type__3_2
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_background__frame_type__3_2
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_search
 msgid "3:2"
 msgstr "3:2"
 
 #. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__frame_type__2_3
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_background__frame_type__2_3
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_search
 msgid "2:3"
 msgstr "2:3"
 
 #. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__frame_type__1_1
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_background__frame_type__1_1
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_search
 msgid "1:1"
 msgstr "1:1"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__2x2h
-msgid "2x2 Horizontal"
-msgstr "2x2 Ngang"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__2x2v
-msgid "2x2 Vertical"
-msgstr "2x2 Dọc"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__1x4h
-msgid "1x4 Horizontal"
-msgstr "1x4 Ngang"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__3x1h
-msgid "3x1 Horizontal"
-msgstr "3x1 Ngang"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__2x4h
-msgid "2x4 Horizontal"
-msgstr "2x4 Ngang"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__1vs3h
-msgid "1vs3 Horizontal"
-msgstr "1vs3 Ngang"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__1x1v
-msgid "1x1 Vertical"
-msgstr "1x1 Dọc"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__1x2v
-msgid "1x2 Vertical"
-msgstr "1x2 Dọc"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__2x3square
-msgid "2x3 Square"
-msgstr "2x3 Vuông"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__layout_type__1x3square
-msgid "1x3 Square"
-msgstr "1x3 Vuông"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__paper_size__6x4
@@ -679,7 +580,13 @@ msgid "Managed Users"
 msgstr "Người dùng quản lý"
 
 #. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__photobooth_ids
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__photobooth_line_ids
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__photobooth_line_ids
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_booths
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_group_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_list
 msgid "Photo Booths"
 msgstr "Photo Booths"
 
@@ -690,6 +597,7 @@ msgstr "Số booth"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__background
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_form
 msgid "Background"
 msgstr "Hình nền"
 
@@ -700,6 +608,7 @@ msgstr "Tên tệp hình nền"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__background_url
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__background_url
 msgid "Background URL"
 msgstr "URL hình nền"
 
@@ -709,15 +618,10 @@ msgid "Transaction ID"
 msgstr "Mã giao dịch"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__photo_app_id
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__photobooth_id
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__photobooth_id
-msgid "Photo Booth"
-msgstr "Photo Booth"
-
-#. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__layout_id
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__layout_id
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_theme__layout_id
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__layout_id
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
 msgid "Layout"
 msgstr "Bố cục"
 
@@ -733,11 +637,14 @@ msgstr "Số lượng"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__date
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Date"
 msgstr "Ngày"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__payment_provider
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Payment Provider"
 msgstr "Nhà cung cấp thanh toán"
 
@@ -762,41 +669,30 @@ msgid "Promo Code"
 msgstr "Mã khuyến mãi"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__deleted_on
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__deleted_on
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__deleted_on
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__deleted_on
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__deleted_on
 msgid "Deleted On"
 msgstr "Đã xóa lúc"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__group_id
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_group_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_search
 msgid "Group"
 msgstr "Nhóm"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__status__draft
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Draft"
 msgstr "Nháp"
 
 #. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__cash
-msgid "Cash"
-msgstr "Tiền mặt"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__free
-msgid "Free"
-msgstr "Miễn phí"
-
-#. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__topup
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Top Up"
 msgstr "Nạp tiền"
-
-#. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__transfer
-msgid "Transfer"
-msgstr "Chuyển khoản"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__fix
@@ -804,17 +700,22 @@ msgid "Fix"
 msgstr "Sửa lỗi"
 
 #. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__promotion_id
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__payment_provider__promotion
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Promotion"
 msgstr "Khuyến mãi"
 
 #. module: isd_photobooth
-#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_transaction__unique_transaction_id
+#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_transaction_unique_transaction_id
 msgid "Transaction ID must be unique."
 msgstr "Mã giao dịch phải là duy nhất."
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__type
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
 msgid "Type"
 msgstr "Loại"
 
@@ -854,7 +755,11 @@ msgid "Applicable Groups"
 msgstr "Nhóm áp dụng"
 
 #. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_promo_code
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__promo_code_ids
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_promo_codes
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_list
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_form
 msgid "Promo Codes"
 msgstr "Mã khuyến mãi"
 
@@ -865,34 +770,21 @@ msgstr "Số mã khuyến mãi"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_promotion__type__voucher
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
 msgid "Voucher"
 msgstr "Voucher"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_promotion__type__coupon
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
 msgid "Coupon"
 msgstr "Coupon"
 
 #. module: isd_photobooth
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_promotion__status__active
-#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_transaction__status__active
-msgid "Active"
-msgstr "Hoạt động"
-
-#. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_promotion__status__deactive
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
 msgid "Deactive"
 msgstr "Ngưng hoạt động"
-
-#. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__code
-msgid "Code"
-msgstr "Mã"
-
-#. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__promotion_id
-msgid "Promotion"
-msgstr "Khuyến mãi"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__used_time
@@ -901,16 +793,18 @@ msgstr "Thời gian sử dụng"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_promo_code__status__used
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
 msgid "Used"
 msgstr "Đã sử dụng"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_promo_code__status__unused
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
 msgid "Unused"
 msgstr "Chưa sử dụng"
 
 #. module: isd_photobooth
-#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_promo_code__unique_code
+#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_promo_code_unique_code
 msgid "Promo code must be unique."
 msgstr "Mã khuyến mãi phải là duy nhất."
 
@@ -921,6 +815,7 @@ msgstr "Tiêu đề"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__image_ids
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_form
 msgid "Images"
 msgstr "Hình ảnh"
 
@@ -931,31 +826,38 @@ msgstr "Người tạo"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__assigned_to_id
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
 msgid "Assigned To"
 msgstr "Giao cho"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_ticket__status__created
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
 msgid "Created"
 msgstr "Đã tạo"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_ticket__status__received
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
 msgid "Received"
 msgstr "Đã nhận"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_ticket__status__in_progress
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
 msgid "In Progress"
 msgstr "Đang xử lý"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_ticket__status__responded
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
 msgid "Responded"
 msgstr "Đã phản hồi"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_ticket__status__completed
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
 msgid "Completed"
 msgstr "Hoàn thành"
 
@@ -971,6 +873,7 @@ msgstr "ID bản ghi"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__action
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Action"
 msgstr "Hành động"
 
@@ -986,11 +889,13 @@ msgstr "Thời gian"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__data
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_form
 msgid "Data"
 msgstr "Dữ liệu"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__source
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Source"
 msgstr "Nguồn"
 
@@ -1001,26 +906,31 @@ msgstr "Tóm tắt"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_audit_log__action__create
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Create"
 msgstr "Tạo"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_audit_log__action__update
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Update"
 msgstr "Cập nhật"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_audit_log__action__delete
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Delete"
 msgstr "Xóa"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_audit_log__source__portal
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Portal"
 msgstr "Cổng"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_audit_log__source__photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Photobooth"
 msgstr "Photobooth"
 
@@ -1041,11 +951,13 @@ msgstr "Ghi chú"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_app_version__status__enabled
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_app_version_search
 msgid "Enabled"
 msgstr "Đã bật"
 
 #. module: isd_photobooth
 #: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_app_version__status__disabled
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_app_version_search
 msgid "Disabled"
 msgstr "Đã tắt"
 
@@ -1116,16 +1028,19 @@ msgstr "Lề phải"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__layout_system_ids
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_form
 msgid "Layout Items"
 msgstr "Mục bố cục"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__layout_system_type_id
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_form
 msgid "Layout System Type"
 msgstr "Loại hệ thống bố cục"
 
 #. module: isd_photobooth
-#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__sequence
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__sequence
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__sequence
 msgid "Sequence"
 msgstr "Thứ tự"
 
@@ -1156,18 +1071,15 @@ msgstr "Là mã QR"
 
 #. module: isd_photobooth
 #: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_theme__theme_id
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__theme_id
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_theme_form
 msgid "Theme"
 msgstr "Chủ đề"
 
 #. module: isd_photobooth
-#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_layout_theme__unique_theme_layout
+#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_layout_theme_unique_theme_layout
 msgid "Theme + Layout combination must be unique."
 msgstr "Tổ hợp chủ đề + bố cục phải là duy nhất."
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
-msgid "Install"
-msgstr "Cài đặt"
 
 #. module: isd_photobooth
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
@@ -1177,11 +1089,7 @@ msgstr "Nhân bản"
 
 #. module: isd_photobooth
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
-msgid "Initialize Default Layouts"
-msgstr "Khởi tạo bố cục mặc định"
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_status_list
 msgid "Reset Printer Count"
 msgstr "Đặt lại số giấy in"
 
@@ -1192,16 +1100,7 @@ msgid "General"
 msgstr "Tổng quát"
 
 #. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
-msgid "Payment Methods"
-msgstr "Phương thức thanh toán"
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
-msgid "Download Media Types"
-msgstr "Loại phương tiện tải về"
-
-#. module: isd_photobooth
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_print_config
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
 msgid "Print Config"
 msgstr "Cấu hình in"
@@ -1223,11 +1122,6 @@ msgstr "Cấu hình ứng dụng"
 
 #. module: isd_photobooth
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
-msgid "Layout &amp; Theme Settings"
-msgstr "Cài đặt bố cục &amp; chủ đề"
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
 msgid "UI Customization"
 msgstr "Tùy chỉnh giao diện"
 
@@ -1243,23 +1137,9 @@ msgstr "Phần cứng"
 
 #. module: isd_photobooth
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
-msgid "Mark this booth as installed?"
-msgstr "Đánh dấu booth này đã cài đặt?"
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
-msgid "This will create 10 default layout system types. Continue?"
-msgstr "Thao tác này sẽ tạo 10 loại hệ thống bố cục mặc định. Tiếp tục?"
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_status_list
 msgid "Reset printer paper count to 0?"
 msgstr "Đặt lại số giấy in về 0?"
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_list
-msgid "Photo Booths"
-msgstr "Photo Booths"
 
 #. module: isd_photobooth
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_list
@@ -1277,33 +1157,28 @@ msgid "Not Installed"
 msgstr "Chưa cài đặt"
 
 #. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_group_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_search
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_theme_search
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
 msgid "Archived"
 msgstr "Đã lưu trữ"
 
 #. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promo_code_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_ticket_search
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_search
 msgid "Group By"
 msgstr "Nhóm theo"
-
-#. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_list
-msgid "Layouts"
-msgstr "Bố cục"
 
 #. module: isd_photobooth
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
@@ -1311,11 +1186,9 @@ msgid "Search Layouts"
 msgstr "Tìm kiếm bố cục"
 
 #. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
-msgid "Background Colors"
-msgstr "Màu nền"
-
-#. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_background
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_backgrounds
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_list
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
 msgid "Backgrounds"
 msgstr "Hình nền"
@@ -1326,7 +1199,9 @@ msgid "Search Backgrounds"
 msgstr "Tìm kiếm hình nền"
 
 #. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_group
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_group_list
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_form
 msgid "Groups"
 msgstr "Nhóm"
 
@@ -1346,6 +1221,8 @@ msgid "Search Themes"
 msgstr "Tìm kiếm chủ đề"
 
 #. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_transaction
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_transactions
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_list
 msgid "Transactions"
 msgstr "Giao dịch"
@@ -1356,8 +1233,8 @@ msgid "Set Active"
 msgstr "Kích hoạt"
 
 #. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_form
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_form
 msgid "Soft Delete"
 msgstr "Xóa mềm"
 
@@ -1417,6 +1294,8 @@ msgid "Month"
 msgstr "Tháng"
 
 #. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_promotion
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_promotions
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_list
 msgid "Promotions"
 msgstr "Khuyến mãi"
@@ -1442,6 +1321,7 @@ msgid "Codes"
 msgstr "Mã"
 
 #. module: isd_photobooth
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_config
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_form
 msgid "Configuration"
 msgstr "Cấu hình"
@@ -1487,11 +1367,6 @@ msgid "Created On"
 msgstr "Ngày tạo"
 
 #. module: isd_photobooth
-#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_form
-msgid "Data"
-msgstr "Dữ liệu"
-
-#. module: isd_photobooth
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_audit_log_search
 msgid "Model"
 msgstr "Model"
@@ -1527,52 +1402,19 @@ msgid "Search Layout System Types"
 msgstr "Tìm kiếm loại hệ thống bố cục"
 
 #. module: isd_photobooth
-#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth
-msgid "Photo Booths"
-msgstr "Photo Booths"
-
-#. module: isd_photobooth
-#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_group
-msgid "Groups"
-msgstr "Nhóm"
-
-#. module: isd_photobooth
-#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_theme
-msgid "Themes"
-msgstr "Chủ đề"
-
-#. module: isd_photobooth
-#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_background
-msgid "Backgrounds"
-msgstr "Hình nền"
-
-#. module: isd_photobooth
-#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_transaction
-msgid "Transactions"
-msgstr "Giao dịch"
-
-#. module: isd_photobooth
-#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_promotion
-msgid "Promotions"
-msgstr "Khuyến mãi"
-
-#. module: isd_photobooth
-#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_promo_code
-msgid "Promo Codes"
-msgstr "Mã khuyến mãi"
-
-#. module: isd_photobooth
 #: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_ticket
 msgid "Support Tickets"
 msgstr "Phiếu hỗ trợ"
 
 #. module: isd_photobooth
 #: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_audit_log
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_audit_log
 msgid "Audit Log"
 msgstr "Nhật ký kiểm tra"
 
 #. module: isd_photobooth
 #: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_app_version
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_app_version
 msgid "App Versions"
 msgstr "Phiên bản ứng dụng"
 
@@ -1582,19 +1424,9 @@ msgid "Print Configurations"
 msgstr "Cấu hình in"
 
 #. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_root
-msgid "ISD PhotoBooth"
-msgstr "ISD PhotoBooth"
-
-#. module: isd_photobooth
 #: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_management
 msgid "Management"
 msgstr "Quản lý"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_booths
-msgid "Photo Booths"
-msgstr "Photo Booths"
 
 #. module: isd_photobooth
 #: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_groups
@@ -1607,34 +1439,9 @@ msgid "Design"
 msgstr "Thiết kế"
 
 #. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_themes
-msgid "Themes"
-msgstr "Chủ đề"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_backgrounds
-msgid "Backgrounds"
-msgstr "Hình nền"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_transactions
-msgid "Transactions"
-msgstr "Giao dịch"
-
-#. module: isd_photobooth
 #: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_marketing
 msgid "Marketing"
 msgstr "Tiếp thị"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_promotions
-msgid "Promotions"
-msgstr "Khuyến mãi"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_promo_codes
-msgid "Promo Codes"
-msgstr "Mã khuyến mãi"
 
 #. module: isd_photobooth
 #: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_tickets
@@ -1642,42 +1449,20 @@ msgid "Tickets"
 msgstr "Phiếu hỗ trợ"
 
 #. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_audit_log
-msgid "Audit Log"
-msgstr "Nhật ký kiểm tra"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_config
-msgid "Configuration"
-msgstr "Cấu hình"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_print_config
-msgid "Print Config"
-msgstr "Cấu hình in"
-
-#. module: isd_photobooth
-#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_app_version
-msgid "App Versions"
-msgstr "Phiên bản ứng dụng"
-
-#. module: isd_photobooth
+#: model:ir.actions.client,name:isd_photobooth.action_isd_photobooth_api_reference
 #: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_api_reference
 msgid "API Reference"
 msgstr "Tham chiếu API"
 
 #. module: isd_photobooth
+#. odoo-python
 #: code:addons/isd_photobooth/models/isd_photobooth.py:0
 #: code:addons/isd_photobooth/models/isd_photobooth_layout.py:0
 msgid "%s (Copy)"
 msgstr "%s (Bản sao)"
 
 #. module: isd_photobooth
-#: code:addons/isd_photobooth/models/isd_photobooth.py:0
-msgid "This booth already has layout system types. Clear them first."
-msgstr "Booth này đã có loại hệ thống bố cục. Hãy xóa chúng trước."
-
-#. module: isd_photobooth
+#. odoo-python
 #: code:addons/isd_photobooth/models/isd_photobooth_promotion.py:0
 msgid "Please set a positive number of codes to generate."
 msgstr "Vui lòng đặt số lượng mã cần tạo lớn hơn 0."
@@ -1716,3 +1501,648 @@ msgstr "URL công khai S3"
 #: model:ir.model.fields,field_description:isd_photobooth.field_res_config_settings__photobooth_s3_use_ssl
 msgid "Use SSL"
 msgstr "Sử dụng SSL"
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/wizard/isd_photobooth_layout_import.py:0
+msgid "%(created)s templates created, %(replaced)s replaced"
+msgstr "Đã tạo %(created)s mẫu, thay %(replaced)s mẫu"
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/isd_photobooth_layout_system_type.py:0
+msgid "%(created)s templates created, %(replaced)s reset"
+msgstr "Đã tạo %(created)s mẫu, đưa %(replaced)s mẫu về mặc định"
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/isd_photobooth.py:0
+msgid "%s print configs added"
+msgstr "Đã thêm %s cấu hình in"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid ""
+"A layout shows a theme when the booth has the theme and the layout has "
+"backgrounds for it."
+msgstr ""
+"Layout chỉ hiện chủ đề khi máy có chủ đề đó và layout có nền cho chủ đề đó."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_transaction__real_price
+msgid "Actual amount received (accumulated)"
+msgstr "Số tiền thực nhận (cộng dồn)"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "Advanced"
+msgstr "Nâng cao"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__layout_ids
+msgid "All Layouts"
+msgstr "Tất cả layout"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__theme_ids
+msgid "All Themes"
+msgstr "Tất cả chủ đề"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "Allow Reinstall"
+msgstr "Cho phép cài lại"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__app_token_hash
+msgid "App Token Hash"
+msgstr "Mã băm token của app"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__bg_color_text
+msgid "Background Color Codes"
+msgstr "Mã màu nền"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__hw_bill_acceptor
+msgid "Bill Acceptor"
+msgstr "Máy nhận tiền"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "Booth Name"
+msgstr "Tên máy"
+
+#. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_status
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_status
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_status_list
+msgid "Booth Status"
+msgstr "Trạng thái máy"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__hw_camera
+msgid "Camera"
+msgstr "Máy ảnh"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__cfg_bg_camera
+msgid "Camera Screen BG (one for all ratios)"
+msgstr "Nền màn hình chụp (dùng chung mọi tỉ lệ)"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_import_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_import_form
+msgid ""
+"Choose the JSON or SVG files exported from ISD Layout Builder or PhotoApp.\n"
+"                    A template with the same name is replaced."
+msgstr ""
+"Chọn file JSON hoặc SVG xuất từ ISD Layout Builder hoặc PhotoApp.\n"
+"                    Mẫu trùng tên sẽ bị thay."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout__bg_color_text
+msgid "Colors the customer can choose, e.g. #FFFFFF, #F7C6D9"
+msgstr "Các màu khách được chọn, ví dụ #FFFFFF, #F7C6D9"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__cfg_image_urls
+msgid "Config Image URLs"
+msgstr "Link ảnh cấu hình"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "Copy Layout Templates"
+msgstr "Chép mẫu layout"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "Copy the layout templates this booth does not have yet"
+msgstr "Chép các mẫu layout mà máy này chưa có"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_app_version__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_import__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_theme__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__create_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__create_uid
+msgid "Created by"
+msgstr "Tạo bởi"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_app_version__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_import__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_theme__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__create_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__create_date
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_theme_form
+msgid "Current Image"
+msgstr "Ảnh hiện tại"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_app_version__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_import__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_theme__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__display_name
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "Drag the lines: the photo app shows the layouts in this order."
+msgstr "Kéo thả các dòng: app hiện layout theo đúng thứ tự này."
+
+#. module: isd_photobooth
+#: model:ir.actions.server,name:isd_photobooth.action_export_layout_templates
+msgid "Export for PhotoApp"
+msgstr "Xuất cho PhotoApp"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_import__attachment_ids
+msgid "Files"
+msgstr "File"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__frame_ratio
+msgid "Frame Ratio"
+msgstr "Tỉ lệ khung"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
+msgid "From the frame type"
+msgstr "Theo kiểu khung"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "From the payment method"
+msgstr "Theo phương thức thanh toán"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_group_form
+msgid "Group Name"
+msgstr "Tên nhóm"
+
+#. module: isd_photobooth
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_background__frame_type__3_2
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__frame_type__3_2
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
+msgid "Horizontal (3:2)"
+msgstr "Ngang (3:2)"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_import_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_list
+msgid "Import"
+msgstr "Nhập"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_import_form
+msgid "Import Layout Templates"
+msgstr "Nhập mẫu layout"
+
+#. module: isd_photobooth
+#: model:ir.model,name:isd_photobooth.model_isd_photobooth_layout_import
+msgid "Import Photo Booth Layout Templates"
+msgstr "Nhập mẫu layout Photo Booth"
+
+#. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_layout_import
+msgid "Import Templates"
+msgstr "Nhập mẫu"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth__status
+msgid ""
+"Installed: the code was typed on a machine. Set it back to Not Yet to type "
+"the code on another machine."
+msgstr ""
+"Đã cài: mã đã được nhập trên một máy. Đưa về Chưa cài để nhập mã trên máy "
+"khác."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout_import__attachment_ids
+msgid "JSON or SVG files exported from ISD Layout Builder or PhotoApp"
+msgstr "File JSON hoặc SVG xuất từ ISD Layout Builder hoặc PhotoApp"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__last_ping_at
+msgid "Last Contact"
+msgstr "Liên lạc gần nhất"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_app_version__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_import__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_theme__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__write_uid
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật bởi"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_app_version__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_audit_log__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_background__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_group__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_import__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_line__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_theme__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promo_code__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_promotion__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_theme_line__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_ticket__write_date
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__write_date
+msgid "Last Updated on"
+msgstr "Ngày cập nhật"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth__last_meta_updated_at
+msgid ""
+"Last change of the configuration; the photo app downloads the pictures again"
+" when it moves"
+msgstr "Lần đổi cấu hình gần nhất; khi giờ này thay đổi, app tải lại ảnh"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid "Layout & Theme Settings"
+msgstr "Cài đặt layout và chủ đề"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
+msgid "Layout Name"
+msgstr "Tên layout"
+
+#. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_layout_template
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_layout_templates
+msgid "Layout Templates"
+msgstr "Mẫu layout"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_list
+msgid "Load Samples"
+msgstr "Nạp mẫu có sẵn"
+
+#. module: isd_photobooth
+#: model_terms:ir.actions.act_window,help:isd_photobooth.action_isd_photobooth_layout_template
+msgid "Load the samples, or import a file from ISD Layout Builder."
+msgstr "Nạp mẫu có sẵn, hoặc nhập file từ ISD Layout Builder."
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid ""
+"Margins of this booth's printer. While this list is empty, the photo app "
+"prints with the layout templates."
+msgstr ""
+"Lề in riêng cho máy in của máy này. Khi danh sách trống, app in theo mẫu "
+"layout chung."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout__layout_type
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout_line__layout_type
+msgid "Name of the print config with the frames of this layout"
+msgstr "Tên cấu hình in chứa các khung của layout này"
+
+#. module: isd_photobooth
+#: model_terms:ir.actions.act_window,help:isd_photobooth.action_isd_photobooth_layout_template
+msgid "No layout templates"
+msgstr "Chưa có mẫu layout"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system__sequence
+msgid "No."
+msgstr "STT"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_form
+msgid "None: template for all booths"
+msgstr "Trống: mẫu dùng cho mọi máy"
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/isd_photobooth.py:0
+#: code:addons/isd_photobooth/models/isd_photobooth_layout.py:0
+msgid "Not a color code: %s. Write colors as #RRGGBB."
+msgstr "Không phải mã màu: %s. Viết màu theo dạng #RRGGBB."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout_system__sequence
+msgid "Number of the photo that goes in this frame"
+msgstr "Số thứ tự ảnh nằm trong khung này"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__cfg_api_check_transaction
+msgid "Payment Check API"
+msgstr "API kiểm tra thanh toán"
+
+#. module: isd_photobooth
+#: model:ir.model,name:isd_photobooth.model_isd_photobooth_asset_mixin
+msgid "Photo Booth Asset"
+msgstr "Tài nguyên Photo Booth"
+
+#. module: isd_photobooth
+#: model:ir.model,name:isd_photobooth.model_isd_photobooth_audit_mixin
+msgid "Photo Booth Audited Record"
+msgstr "Bản ghi có nhật ký Photo Booth"
+
+#. module: isd_photobooth
+#: model:ir.model,name:isd_photobooth.model_isd_photobooth_layout_line
+msgid "Photo Booth Layout of a Booth"
+msgstr "Layout của máy Photo Booth"
+
+#. module: isd_photobooth
+#: model:ir.model,name:isd_photobooth.model_isd_photobooth_theme_line
+msgid "Photo Booth Theme of a Booth"
+msgstr "Chủ đề của máy Photo Booth"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__photo_count
+msgid "Photos"
+msgstr "Số ảnh"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth__cfg_bg_camera
+msgid ""
+"Picture without a hole; the photo app cuts the hole to the ratio of the "
+"layout. Leave empty to use the three capture BGs."
+msgstr ""
+"Ảnh không khoét lỗ; app tự khoét theo tỉ lệ của layout. Để trống thì dùng ba"
+" ảnh nền chụp."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_layout_system_type__preview
+msgid "Preview"
+msgstr "Xem trước"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout__price
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout_line__price
+msgid "Price of 2 prints: the photo app sells prints in pairs"
+msgstr "Giá của 2 bản in: app bán theo cặp"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_status_list
+msgid "Printed"
+msgstr "Đã in"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__hw_printer
+msgid "Printer"
+msgstr "Máy in"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_promotion_form
+msgid "Promotion Name"
+msgstr "Tên khuyến mãi"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__cfg_api_create_qrcode
+msgid "QR Code API"
+msgstr "API tạo mã QR"
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/isd_photobooth_layout_system_type.py:0
+msgid "Repeated layout names: %s"
+msgstr "Tên layout bị trùng: %s"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_status_list
+msgid "Reset Paper"
+msgstr "Đặt lại giấy"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth__printer_paper_count
+msgid "Sheets printed since the last reset"
+msgstr "Số tờ đã in từ lần đặt lại gần nhất"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout_system_type__name
+msgid ""
+"Short code such as 2x2v. The photo app finds the frames of a layout by this "
+"name, so it must equal the layout type."
+msgstr ""
+"Mã ngắn như 2x2v. App tìm khung của layout theo tên này, nên phải trùng với "
+"loại layout."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth__cfg_waiting_payment
+msgid "Shown under the QR code while waiting for the money"
+msgstr "Hiện dưới mã QR trong lúc chờ tiền"
+
+#. module: isd_photobooth
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_background__frame_type__1_1
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__frame_type__1_1
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
+msgid "Square (1:1)"
+msgstr "Vuông (1:1)"
+
+#. module: isd_photobooth
+#: model:ir.actions.act_window,name:isd_photobooth.action_isd_photobooth_statistics
+#: model:ir.ui.menu,name:isd_photobooth.menu_isd_photobooth_statistics
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_graph
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_pivot
+msgid "Statistics"
+msgstr "Thống kê"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_search
+msgid "Templates"
+msgstr "Mẫu"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_system_type_list
+msgid ""
+"Templates with the same name as a sample go back to the sample. Continue?"
+msgstr "Mẫu trùng tên với mẫu có sẵn sẽ trở về như mẫu có sẵn. Tiếp tục?"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_form
+msgid ""
+"The code can then be typed on another machine. The current machine stops "
+"working when that happens. Continue?"
+msgstr ""
+"Sau đó có thể nhập mã trên máy khác, và khi đó máy hiện tại sẽ ngừng hoạt "
+"động. Tiếp tục?"
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/isd_photobooth_layout_system_type.py:0
+msgid "There is already a print config named %s here."
+msgstr "Ở đây đã có cấu hình in tên %s."
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/isd_photobooth.py:0
+msgid "This booth already has all the layout templates"
+msgstr "Máy này đã có đủ mẫu layout"
+
+#. module: isd_photobooth
+#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_layout_line_unique_layout
+msgid "This booth already has this layout."
+msgstr "Máy này đã có layout này."
+
+#. module: isd_photobooth
+#: model:ir.model.constraint,message:isd_photobooth.constraint_isd_photobooth_theme_line_unique_theme
+msgid "This booth already has this theme."
+msgstr "Máy này đã có chủ đề này."
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_list
+msgid "Total Price"
+msgstr "Tổng giá"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_list
+msgid "Total Qty"
+msgstr "Tổng số lượng"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_list
+msgid "Total Real Price"
+msgstr "Tổng thực nhận"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_form
+msgid "Transaction"
+msgstr "Giao dịch"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_background_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_form
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_theme_form
+msgid "Upload Image"
+msgstr "Tải ảnh lên"
+
+#. module: isd_photobooth
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_background__frame_type__2_3
+#: model:ir.model.fields.selection,name:isd_photobooth.selection__isd_photobooth_layout__frame_type__2_3
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_layout_search
+msgid "Vertical (2:3)"
+msgstr "Dọc (2:3)"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth__cfg_waiting_payment
+msgid "Waiting Message"
+msgstr "Lời nhắn khi chờ"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth__cfg_api_check_transaction
+msgid ""
+"Where the photo app checks that the QR code was paid. Leave empty to use the"
+" payment method above."
+msgstr ""
+"Nơi app kiểm tra mã QR đã được trả tiền chưa. Để trống thì dùng phương thức "
+"thanh toán ở trên."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth__cfg_api_create_qrcode
+msgid ""
+"Where the photo app creates the payment QR code. Leave empty to use the "
+"payment method above."
+msgstr ""
+"Nơi app tạo mã QR thanh toán. Để trống thì dùng phương thức thanh toán ở "
+"trên."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_layout__frame_ratio
+msgid ""
+"Width:height of the photos, e.g. 4:3. The photo app crops to it. Leave empty"
+" for the ratio of the frame type."
+msgstr ""
+"Rộng:cao của ảnh, ví dụ 4:3. App cắt ảnh theo tỉ lệ này. Để trống thì theo "
+"kiểu khung."
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/isd_photobooth_layout.py:0
+msgid "Write the frame ratio as width:height, e.g. 3:2."
+msgstr "Viết tỉ lệ khung theo dạng rộng:cao, ví dụ 3:2."
+
+#. module: isd_photobooth
+#: model:ir.model,name:isd_photobooth.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.photo_download_page
+msgid "Copy Link"
+msgstr "Chép liên kết"
+
+#. module: isd_photobooth
+#: model:ir.model.fields,help:isd_photobooth.field_isd_photobooth_app_version__notes
+msgid "Release notes"
+msgstr "Ghi chú phát hành"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "S3 Configuration"
+msgstr "Cấu hình S3"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "S3 Storage"
+msgstr "Lưu trữ S3"

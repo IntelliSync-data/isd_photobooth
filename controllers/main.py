@@ -3,13 +3,21 @@
 import json
 import logging
 
-from odoo import http, fields, _
+import psycopg2
+
+from odoo import http
 from odoo.http import request, Response
+
+from ..tools.app_error import AppError
 
 _logger = logging.getLogger(__name__)
 
 
 class IsdPhotoboothController(http.Controller):
+    """Photo download page, and the first API of this module.
+
+    The photo app uses app_api.py; both share the rules in the models.
+    """
 
     # ------------------------------------------------------------------
     # Helpers
@@ -89,6 +97,10 @@ class IsdPhotoboothController(http.Controller):
                     'name': booth.name,
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in setup_booth')
             return self._error_response(str(e), status=500)
@@ -100,25 +112,26 @@ class IsdPhotoboothController(http.Controller):
         try:
             version = kwargs.get('version', '')
             AppVersion = request.env['isd.photobooth.app.version'].sudo()
-            latest = AppVersion.search([('status', '=', 'enabled')], order='create_date desc', limit=1)
-            latest_version = latest.version if latest else ''
-
-            is_latest = version == latest_version if version and latest_version else False
+            update = AppVersion._get_update(version)
 
             data = {
                 'current_version': version,
-                'latest_version': latest_version,
-                'is_latest': is_latest,
-                'update_required': not is_latest,
+                'latest_version': update.version or version,
+                'is_latest': not update,
+                'update_required': bool(update),
             }
-            if latest and not is_latest:
-                data['package_url'] = latest.package_url or ''
-                data['notes'] = latest.notes or ''
+            if update:
+                data['package_url'] = update.package_url or ''
+                data['notes'] = update.notes or ''
 
             return self._json_response({
                 'success': True,
                 'data': data,
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in check_version')
             return self._error_response(str(e), status=500)
@@ -133,24 +146,20 @@ class IsdPhotoboothController(http.Controller):
                 return error
 
             data = self._get_json_body()
-            health = {
-                'printer': data.get('printer', False),
-                'camera': data.get('camera', False),
-                'bill_acceptor': data.get('bill_acceptor', False),
-            }
-            vals = {
-                'hardware_health_data': health,
-                'last_meta_updated_at': fields.Datetime.now(),
-            }
-            if 'printer_paper_count' in data:
-                vals['printer_paper_count'] = int(data['printer_paper_count'])
-
-            booth.write(vals)
+            booth._app_ping({
+                name: int(data[name] or 0) if name == 'printer_paper_count' else bool(data[name])
+                for name in ('printer', 'camera', 'bill_acceptor', 'printer_paper_count')
+                if name in data
+            })
 
             return self._json_response({
                 'success': True,
                 'data': {'status': 'ok'},
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in ping')
             return self._error_response(str(e), status=500)
@@ -198,6 +207,10 @@ class IsdPhotoboothController(http.Controller):
                     'themes': themes,
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in get_info')
             return self._error_response(str(e), status=500)
@@ -249,6 +262,10 @@ class IsdPhotoboothController(http.Controller):
                 'success': True,
                 'data': layouts,
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in get_layouts')
             return self._error_response(str(e), status=500)
@@ -299,6 +316,10 @@ class IsdPhotoboothController(http.Controller):
                 'success': True,
                 'data': result,
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in get_layouts_system')
             return self._error_response(str(e), status=500)
@@ -330,7 +351,7 @@ class IsdPhotoboothController(http.Controller):
                 return self._error_response('Layout not found', status=404)
 
             unit_price = layout.price
-            subtotal = unit_price * quantity
+            subtotal = booth._app_price(layout, quantity)
             discount = 0.0
 
             # Apply promo code discount if provided
@@ -349,6 +370,10 @@ class IsdPhotoboothController(http.Controller):
                     'total': total,
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in payments_calc')
             return self._error_response(str(e), status=500)
@@ -380,7 +405,7 @@ class IsdPhotoboothController(http.Controller):
                 return self._error_response(
                     f'Invalid payment_provider. Must be one of: {", ".join(valid_providers)}')
 
-            price = layout.price * quantity
+            price = booth._app_price(layout, quantity)
 
             Transaction = request.env['isd.photobooth.transaction'].sudo()
             txn = Transaction.create({
@@ -402,6 +427,10 @@ class IsdPhotoboothController(http.Controller):
                     'status': txn.status,
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in payments_create')
             return self._error_response(str(e), status=500)
@@ -432,18 +461,9 @@ class IsdPhotoboothController(http.Controller):
 
             # Apply promo code if provided
             if promo_code:
-                PromoCode = request.env['isd.photobooth.promo.code'].sudo()
-                promo = PromoCode.search([('code', '=', promo_code)], limit=1)
-                discount = self._calculate_promo_discount(promo_code, txn.price, booth)
-                if discount > 0:
-                    vals = {
-                        'promotion_code': promo_code,
-                        'price': max(txn.price - discount, 0),
-                    }
-                    if promo:
-                        vals['promo_code_id'] = promo.id
-                        promo.set_used()
-                    txn.write(vals)
+                promo = self._get_promo_code(promo_code, booth)
+                if promo:
+                    txn.apply_promo_code(promo)
 
             return self._json_response({
                 'success': True,
@@ -454,6 +474,10 @@ class IsdPhotoboothController(http.Controller):
                     'status': 'pre_confirmed',
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in payments_pre_confirm')
             return self._error_response(str(e), status=500)
@@ -475,33 +499,12 @@ class IsdPhotoboothController(http.Controller):
             if not payment_id:
                 return self._error_response('payment_id is required')
 
-            # Use DB-level lock to prevent concurrent confirmations
-            request.env.cr.execute(
-                "SELECT id FROM isd_photobooth_transaction WHERE id = %s FOR UPDATE NOWAIT",
-                [int(payment_id)],
-            )
+            valid_providers = ('cash', 'free', 'topup', 'transfer', 'fix', 'promotion')
+            if payment_provider and payment_provider not in valid_providers:
+                return self._error_response('Invalid payment_provider')
 
-            Transaction = request.env['isd.photobooth.transaction'].sudo()
-            txn = Transaction.browse(int(payment_id))
-            if not txn.exists() or txn.photo_app_id.id != booth.id:
-                return self._error_response('Transaction not found', status=404)
-
-            if txn.status == 'active':
-                return self._error_response('Transaction already confirmed')
-
-            vals = {}
-            if payment_provider:
-                valid_providers = ('cash', 'free', 'topup', 'transfer', 'fix', 'promotion')
-                if payment_provider not in valid_providers:
-                    return self._error_response('Invalid payment_provider')
-                vals['payment_provider'] = payment_provider
-
-            # Accumulate real_price
-            vals['real_price'] = txn.real_price + real_price
-            txn.write(vals)
-
-            # Use model method to check and auto-activate
-            txn.check_and_set_active()
+            txn = booth._app_transaction(int(payment_id), lock=True)
+            txn.confirm_payment(payment_provider or txn.payment_provider, real_price)
 
             return self._json_response({
                 'success': True,
@@ -513,6 +516,10 @@ class IsdPhotoboothController(http.Controller):
                     'price': txn.price,
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in payments_confirm')
             return self._error_response(str(e), status=500)
@@ -542,37 +549,21 @@ class IsdPhotoboothController(http.Controller):
                 files = request.httprequest.files.getlist('images')
             video_files = request.httprequest.files.getlist('video')
 
-            s3 = self._get_s3_service()
-            if not s3.is_configured():
-                return self._error_response(
-                    'S3 storage is not configured', status=500, code='S3_NOT_CONFIGURED')
-
-            uploaded_urls = []
-            all_files = list(files) + list(video_files)
-            for f in all_files:
-                file_data = f.read()
-                if not file_data:
-                    continue
-                url = s3.upload_transaction_media(file_data, f.filename, f.content_type or 'application/octet-stream')
-                uploaded_urls.append(url)
-
-            existing = txn.medias or []
-            all_urls = existing + uploaded_urls
-
-            txn.update_medias(all_urls)
-
-            base_url = request.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
-            web_medias_url = f"{base_url}/photo-download/{txn.transaction_id}"
+            txn._upload_medias(files + video_files)
 
             return self._json_response({
                 'success': True,
                 'data': {
                     'payment_id': txn.id,
-                    'medias': all_urls,
+                    'medias': txn.medias,
                     'medias_expired_at': txn.medias_expired_at,
-                    'web_medias_url': web_medias_url,
+                    'web_medias_url': txn._get_download_url(),
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in media_upload')
             return self._error_response(str(e), status=500)
@@ -603,6 +594,10 @@ class IsdPhotoboothController(http.Controller):
                     'file_url': url,
                 },
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in upload_file')
             return self._error_response(str(e), status=500)
@@ -627,6 +622,10 @@ class IsdPhotoboothController(http.Controller):
                 'success': True,
                 'data': result,
             })
+        except psycopg2.OperationalError:
+            raise
+        except AppError as e:
+            return self._error_response(e.message, status=e.status, code=e.error_code)
         except Exception as e:
             _logger.exception('Error in check_promo_code')
             return self._error_response(str(e), status=500)
@@ -635,35 +634,24 @@ class IsdPhotoboothController(http.Controller):
     # Promo helpers (will be expanded in Phase 3)
     # ------------------------------------------------------------------
 
+    def _get_promo_code(self, code, booth):
+        """The promo code when this booth can use it now, else None."""
+        try:
+            return booth._app_promo_code(code)
+        except AppError:
+            return None
+
     def _calculate_promo_discount(self, promo_code, subtotal, booth):
         """Calculate discount for a promo code. Returns discount amount."""
-        PromoCode = request.env['isd.photobooth.promo.code'].sudo()
-        promo = PromoCode.search([('code', '=', promo_code)], limit=1)
-        if not promo or not promo.is_valid():
-            return 0.0
-
-        promotion = promo.promotion_id
-        # Check group applicability
-        if promotion.group_ids and booth.group_id and booth.group_id not in promotion.group_ids:
-            return 0.0
-
-        return promotion.get_price_off(subtotal)
+        promo = self._get_promo_code(promo_code, booth)
+        return promo.promotion_id.get_price_off(subtotal) if promo else 0.0
 
     def _validate_promo_code(self, code, booth):
         """Validate a promo code and return discount info."""
-        PromoCode = request.env['isd.photobooth.promo.code'].sudo()
-        promo = PromoCode.search([('code', '=', code)], limit=1)
-        if not promo:
-            return {'valid': False, 'message': 'Promo code not found'}
-
-        if not promo.is_valid():
-            return {'valid': False, 'message': 'Promo code is invalid or expired'}
-
-        promotion = promo.promotion_id
-        # Check group applicability
-        if promotion.group_ids and booth.group_id and booth.group_id not in promotion.group_ids:
-            return {'valid': False, 'message': 'Promo code not applicable for this booth'}
-
+        try:
+            promotion = booth._app_promo_code(code).promotion_id
+        except AppError as error:
+            return {'valid': False, 'message': error.message}
         return {
             'valid': True,
             'code': code,

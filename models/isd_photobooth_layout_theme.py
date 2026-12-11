@@ -5,6 +5,7 @@ from odoo import models, fields, api, _
 
 class IsdPhotoboothLayoutTheme(models.Model):
     _name = 'isd.photobooth.layout.theme'
+    _inherit = 'isd.photobooth.asset.mixin'
     _description = 'Photo Booth Layout Theme'
     _order = 'id'
 
@@ -26,3 +27,6 @@ class IsdPhotoboothLayoutTheme(models.Model):
         ('unique_theme_layout', 'UNIQUE(theme_id, layout_id)',
          'Theme + Layout combination must be unique.'),
     ]
+
+    def _get_photobooths(self):
+        return self.layout_id._get_photobooths()

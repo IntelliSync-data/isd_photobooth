@@ -59,11 +59,12 @@ class IsdPhotoboothPromotion(models.Model):
     def get_price_off(self, original_price):
         """Return the discount amount based on promotion type."""
         self.ensure_one()
-        if self.type == 'voucher':
-            return min(self.amount_off, original_price)
-        elif self.type == 'coupon':
-            return original_price * self.percent_off / 100.0
-        return 0.0
+        if self.type == 'coupon':
+            off = original_price * self.percent_off / 100.0
+        else:
+            off = self.amount_off
+        # Whole dong only, and never below zero
+        return min(int(off), original_price)
 
     def use_promo_code(self):
         """Increment the used_count by 1."""
@@ -83,6 +84,11 @@ class IsdPhotoboothPromotion(models.Model):
         if self.end_date and today > self.end_date:
             return False
         return True
+
+    def is_valid_for(self, photobooth):
+        """Promotions with groups are for the booths of these groups only."""
+        self.ensure_one()
+        return not self.group_ids or photobooth.group_id in self.group_ids
 
     def action_generate_codes(self):
         """Generate num_of_codes random 8-character alphanumeric uppercase promo codes."""

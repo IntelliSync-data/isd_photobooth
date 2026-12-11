@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isd_photobooth_layout_import_form" model="ir.ui.view">
+        <field name="name">isd.photobooth.layout.import.form</field>
+        <field name="model">isd.photobooth.layout.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Layout Templates">
+                <p>
+                    Choose the JSON or SVG files exported from ISD Layout Builder or PhotoApp.
+                    A template with the same name is replaced.
+                </p>
+                <group>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isd_photobooth_layout_import" model="ir.actions.act_window">
+        <field name="name">Import Templates</field>
+        <field name="res_model">isd.photobooth.layout.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

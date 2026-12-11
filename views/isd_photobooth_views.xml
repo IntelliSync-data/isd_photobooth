@@ -11,6 +11,7 @@
                        decoration-success="status == 'installed'"
                        decoration-warning="status == 'not_yet'"/>
                 <field name="group_id"/>
+                <field name="last_ping_at" widget="remaining_days" optional="hide"/>
                 <field name="printer_paper_count" string="Paper"/>
                 <field name="max_prints"/>
                 <field name="active" widget="boolean_toggle"/>
@@ -24,16 +25,16 @@
         <field name="arch" type="xml">
             <form string="Photo Booth">
                 <header>
-                    <button name="action_install" type="object" string="Install"
-                            class="btn-primary" icon="fa-check"
-                            invisible="status == 'installed'"
-                            confirm="Mark this booth as installed?"/>
+                    <button name="action_reset_installation" type="object" string="Allow Reinstall"
+                            class="btn-secondary" icon="fa-unlock-alt"
+                            invisible="status != 'installed'"
+                            confirm="The code can then be typed on another machine. The current machine stops working when that happens. Continue?"/>
                     <button name="action_clone" type="object" string="Clone"
                             class="btn-secondary" icon="fa-copy"/>
                     <button name="action_initialize_default_layouts" type="object"
-                            string="Initialize Default Layouts" class="btn-secondary"
+                            string="Copy Layout Templates" class="btn-secondary"
                             icon="fa-magic"
-                            confirm="This will create 10 default layout system types. Continue?"/>
+                            help="Copy the layout templates this booth does not have yet"/>
                     <button name="action_reset_printer" type="object"
                             string="Reset Printer Count" class="btn-secondary"
                             icon="fa-refresh"
@@ -67,10 +68,12 @@
                     </group>
                     <notebook>
                         <page string="Layouts" name="layouts">
-                            <field name="layout_ids">
-                                <list>
+                            <p class="text-muted">Drag the lines: the photo app shows the layouts in this order.</p>
+                            <field name="layout_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
                                     <field name="image_url" widget="image_url" options="{'size': [60, 60]}"/>
-                                    <field name="name"/>
+                                    <field name="layout_id"/>
                                     <field name="frame_type" widget="badge"/>
                                     <field name="layout_type" widget="badge"/>
                                     <field name="price"/>
@@ -78,10 +81,12 @@
                             </field>
                         </page>
                         <page string="Themes" name="themes">
-                            <field name="theme_ids">
-                                <list>
+                            <p class="text-muted">A layout shows a theme when the booth has the theme and the layout has backgrounds for it.</p>
+                            <field name="theme_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
                                     <field name="background_url" widget="image_url" options="{'size': [60, 60]}"/>
-                                    <field name="name"/>
+                                    <field name="theme_id"/>
                                 </list>
                             </field>
                         </page>
@@ -91,14 +96,17 @@
                                     <field name="printer_paper_count"/>
                                 </group>
                             </group>
+                            <p class="text-muted">Margins of this booth's printer. While this list is empty, the photo app prints with the layout templates.</p>
                             <field name="layout_system_type_ids">
                                 <list>
                                     <field name="name"/>
                                     <field name="is_cut" widget="boolean"/>
                                     <field name="is_landscape" widget="boolean"/>
-                                    <field name="print_width"/>
-                                    <field name="print_height"/>
-                                    <field name="dpi"/>
+                                    <field name="photo_count"/>
+                                    <field name="print_top"/>
+                                    <field name="print_left"/>
+                                    <field name="print_bottom"/>
+                                    <field name="print_right"/>
                                 </list>
                             </field>
                         </page>
@@ -110,6 +118,11 @@
                                 <group>
                                     <field name="cfg_branch"/>
                                 </group>
+                            </group>
+                            <group string="Advanced">
+                                <field name="cfg_waiting_payment"/>
+                                <field name="cfg_api_create_qrcode" placeholder="From the payment method"/>
+                                <field name="cfg_api_check_transaction" placeholder="From the payment method"/>
                             </group>
                         </page>
                         <page string="App Config" name="app_config">
@@ -159,6 +172,7 @@
                                     <field name="cfg_bg_camera_mode" widget="image"/>
                                     <field name="cfg_icon_auto_capture" widget="image"/>
                                     <field name="cfg_icon_remote_capture" widget="image"/>
+                                    <field name="cfg_bg_camera" widget="image"/>
                                     <field name="cfg_bg_frame_horizontal" widget="image"/>
                                     <field name="cfg_bg_frame_vertical" widget="image"/>
                                     <field name="cfg_camera_label_time" widget="image"/>
@@ -184,9 +198,12 @@
                         <page string="Hardware" name="hardware">
                             <group>
                                 <group>
-                                    <field name="hardware_health_data" widget="json" readonly="1"/>
+                                    <field name="hw_printer"/>
+                                    <field name="hw_camera"/>
+                                    <field name="hw_bill_acceptor"/>
                                 </group>
                                 <group>
+                                    <field name="last_ping_at"/>
                                     <field name="last_meta_updated_at"/>
                                     <field name="deleted_at" invisible="not deleted_at"/>
                                 </group>
@@ -222,6 +239,43 @@
         <field name="name">Photo Booths</field>
         <field name="res_model">isd.photobooth</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_isd_photobooth_search"/>
+    </record>
+
+    <!-- Status of the machines -->
+    <record id="view_isd_photobooth_status_list" model="ir.ui.view">
+        <field name="name">isd.photobooth.status.list</field>
+        <field name="model">isd.photobooth</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list string="Booth Status" create="0" delete="0">
+                <header>
+                    <button name="action_reset_printer" type="object" string="Reset Printer Count"
+                            confirm="Reset printer paper count to 0?"/>
+                </header>
+                <field name="name"/>
+                <field name="group_id"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'installed'"
+                       decoration-warning="status == 'not_yet'"/>
+                <field name="hw_printer"/>
+                <field name="hw_camera"/>
+                <field name="hw_bill_acceptor"/>
+                <field name="printer_paper_count" string="Printed"
+                       decoration-danger="max_prints and printer_paper_count &gt;= max_prints"/>
+                <field name="max_prints"/>
+                <field name="last_ping_at"/>
+                <button name="action_reset_printer" type="object" string="Reset Paper"
+                        icon="fa-refresh" confirm="Reset printer paper count to 0?"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_isd_photobooth_status" model="ir.actions.act_window">
+        <field name="name">Booth Status</field>
+        <field name="res_model">isd.photobooth</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_isd_photobooth_status_list"/>
         <field name="search_view_id" ref="view_isd_photobooth_search"/>
     </record>
 </odoo>

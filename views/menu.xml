@@ -24,6 +24,13 @@
               groups="group_isd_photobooth_staff"
               sequence="10"/>
 
+    <menuitem id="menu_isd_photobooth_status"
+              name="Booth Status"
+              parent="menu_isd_photobooth_management"
+              action="action_isd_photobooth_status"
+              groups="group_isd_photobooth_staff"
+              sequence="15"/>
+
     <menuitem id="menu_isd_photobooth_groups"
               name="Groups / Locations"
               parent="menu_isd_photobooth_management"
@@ -61,6 +68,13 @@
               groups="group_isd_photobooth_staff"
               sequence="30"/>
 
+    <menuitem id="menu_isd_photobooth_layout_templates"
+              name="Layout Templates"
+              parent="menu_isd_photobooth_design"
+              action="action_isd_photobooth_layout_template"
+              groups="group_isd_photobooth_staff"
+              sequence="40"/>
+
     <!-- ============================================================ -->
     <!-- Transactions                                                  -->
     <!-- ============================================================ -->
@@ -70,6 +84,13 @@
               action="action_isd_photobooth_transaction"
               groups="group_isd_photobooth_staff"
               sequence="30"/>
+
+    <menuitem id="menu_isd_photobooth_statistics"
+              name="Statistics"
+              parent="menu_isd_photobooth_root"
+              action="action_isd_photobooth_statistics"
+              groups="group_isd_photobooth_staff"
+              sequence="35"/>
 
     <!-- ============================================================ -->
     <!-- Promotions (Promotions, Promo Codes)                          -->

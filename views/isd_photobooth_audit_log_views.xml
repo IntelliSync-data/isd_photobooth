@@ -42,7 +42,7 @@
                         </group>
                     </group>
                     <separator string="Data"/>
-                    <field name="data" widget="json"/>
+                    <field name="data"/>
                 </sheet>
             </form>
         </field>

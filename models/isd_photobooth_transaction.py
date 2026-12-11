@@ -1,16 +1,24 @@
 # -*- coding: utf-8 -*-
 
 import uuid
+from datetime import timedelta
 
 from odoo import models, fields, api, _
-from odoo.exceptions import UserError
+
+from ..services.s3_service import MEDIA_LIFETIME, PhotoboothS3Service
+from ..tools.app_error import AppError
 
 
 class IsdPhotoboothTransaction(models.Model):
     _name = 'isd.photobooth.transaction'
+    _inherit = 'isd.photobooth.audit.mixin'
     _description = 'Photo Booth Transaction'
     _order = 'date desc'
     _rec_name = 'transaction_id'
+    _audit_fields = (
+        'price', 'real_price', 'quantity', 'status', 'payment_provider', 'date',
+        'deleted_on',
+    )
 
     transaction_id = fields.Char(
         'Transaction ID', readonly=True, copy=False, index=True,
@@ -72,23 +80,63 @@ class IsdPhotoboothTransaction(models.Model):
         return uuid.uuid4().hex[:16].upper()
 
     def set_active(self):
-        """Set transaction status to active."""
+        """Set transaction status to active, and use up its promo code."""
         self.ensure_one()
+        if self.status == 'active':
+            return
         self.write({'status': 'active'})
+        if self.promo_code_id.status == 'unused':
+            self.promo_code_id.sudo().set_used()
 
-    def update_real_price(self, amount):
-        """Accumulate the real price received."""
-        self.ensure_one()
-        self.write({'real_price': self.real_price + amount})
+    def apply_promo_code(self, promo):
+        """Take the promotion off the price.
 
-    def update_medias(self, urls):
-        """Update media URLs and set expiry to 3 days from now."""
+        The code stays unused until the transaction is paid, so a customer who
+        walks away does not lose it.
+        """
         self.ensure_one()
-        from datetime import timedelta
         self.write({
-            'medias': urls,
-            'medias_expired_at': fields.Datetime.now() + timedelta(days=3),
+            'promotion_code': promo.code,
+            'promo_code_id': promo.id,
+            'price': self.price - promo.promotion_id.get_price_off(self.price),
         })
+
+    def confirm_payment(self, payment_provider, amount):
+        """Add money received. The app calls it for every bill, then once more
+        with 0 when the customer goes on, so it also takes active ones."""
+        self.ensure_one()
+        self.write({
+            'payment_provider': payment_provider,
+            'real_price': self.real_price + (amount or 0.0),
+        })
+        self.check_and_set_active()
+
+    def _upload_medias(self, files):
+        """Store the photos and video (werkzeug files) of the customer.
+
+        They replace the ones already there: the photo app sends everything
+        again when it did not get an answer.
+        """
+        self.ensure_one()
+        contents = [
+            (data, file.filename, file.content_type or 'application/octet-stream')
+            for file in files for data in [file.read()] if data
+        ]
+        if not contents:
+            raise AppError('No file provided')
+        s3 = PhotoboothS3Service(self.env)
+        if not s3.is_configured():
+            raise AppError('S3 storage is not configured', 'S3_NOT_CONFIGURED', 500)
+        self.write({
+            'medias': s3.upload_transaction_medias(contents),
+            'medias_expired_at': fields.Datetime.now() + timedelta(seconds=MEDIA_LIFETIME),
+        })
+
+    def _get_download_url(self):
+        """What the QR code on the print opens."""
+        self.ensure_one()
+        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        return f'{base_url}/photo-download/{self.transaction_id}'
 
     def is_media_expired(self):
         """Check if media URLs have expired."""
@@ -98,18 +146,13 @@ class IsdPhotoboothTransaction(models.Model):
         return fields.Datetime.now() > self.medias_expired_at
 
     def check_and_set_active(self):
-        """Check if accumulated real_price >= price and auto-activate."""
+        """A transaction counts from the first money in it, or when there is
+        nothing to pay. A top-up is taken by the staff, so it always counts."""
         self.ensure_one()
-        if self.status == 'active':
-            return True
-        provider = self.payment_provider
-        if provider in ('free', 'promotion'):
+        if (self.payment_provider == 'topup' or self.real_price > 0
+                or self.real_price >= self.price):
             self.set_active()
-            return True
-        if self.real_price >= self.price and self.price > 0:
-            self.set_active()
-            return True
-        return False
+        return self.status == 'active'
 
     def action_soft_delete(self):
         """Soft delete the transaction."""

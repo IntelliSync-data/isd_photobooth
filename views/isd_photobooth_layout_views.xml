@@ -35,8 +35,9 @@
                     </div>
                     <group>
                         <group>
-                            <field name="frame_type" widget="radio"/>
                             <field name="layout_type"/>
+                            <field name="frame_type" widget="radio"/>
+                            <field name="frame_ratio" placeholder="From the frame type"/>
                             <field name="price"/>
                             <field name="paper_size"/>
                         </group>
@@ -52,7 +53,7 @@
                             <field name="description" placeholder="Layout description..."/>
                         </page>
                         <page string="Background Colors" name="bg_colors">
-                            <field name="bg_color" widget="json"/>
+                            <field name="bg_color_text" placeholder="#FFFFFF, #F7C6D9"/>
                         </page>
                         <page string="Backgrounds" name="backgrounds">
                             <field name="bg_layout_ids">
@@ -83,9 +84,9 @@
         <field name="arch" type="xml">
             <search string="Search Layouts">
                 <field name="name"/>
-                <filter name="3_2" string="3:2" domain="[('frame_type', '=', '3_2')]"/>
-                <filter name="2_3" string="2:3" domain="[('frame_type', '=', '2_3')]"/>
-                <filter name="1_1" string="1:1" domain="[('frame_type', '=', '1_1')]"/>
+                <filter name="3_2" string="Horizontal (3:2)" domain="[('frame_type', '=', '3_2')]"/>
+                <filter name="2_3" string="Vertical (2:3)" domain="[('frame_type', '=', '2_3')]"/>
+                <filter name="1_1" string="Square (1:1)" domain="[('frame_type', '=', '1_1')]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <group expand="0" string="Group By">

@@ -146,6 +146,13 @@
 - [ ] Export CSV action
 - [ ] Audit history view
 
+### Photo App API (WPF desktop app)
+
+The desktop app of PJ_PhotoApp connects to this module by changing only its `API_URL` (keep the `/` at the end).
+`controllers/app_api.py` serves `/api/v1/apps/...` and `/api/v1/apps_status/...` with the same names, types and
+error texts as PJ_PhotoApp; the app reads JSON strictly, so compare with PJ_PhotoApp before changing an answer.
+The list is in Configuration > API Reference. The `/api/v1/photobooth/...` endpoints are the first version and still work.
+
 ### 2.2 Payment Flow API (JSON/HTTP controllers)
 - [ ] `POST /api/v1/photobooth/{booth_id}/payments/calc` - Calculate price
   - Input: layout_id, quantity, promo_code (optional)

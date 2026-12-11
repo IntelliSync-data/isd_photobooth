@@ -22,8 +22,8 @@ class ApiReferenceAction extends Component {
                         </div>
                         <div class="card-body">
                             <p class="mb-0">
-                                Same addresses and answers as PJ_PhotoApp: point <code>API_URL</code> of the desktop app
-                                to this Odoo, with a <code>/</code> at the end, then type the code of the booth in the app.
+                                Same addresses and answers as PJ_PhotoApp: write the address of this Odoo in
+                                <code>config/server.txt</code> next to the desktop app (branch feat/odoo-api), then type the code of the booth in the app.
                                 The app sends the token it got from <code>setup_photoapp</code> in the <code>Authorization</code>
                                 header, without "Bearer". To move a booth to another machine, use "Allow Reinstall" on its form.
                             </p>
@@ -114,7 +114,7 @@ class ApiReferenceAction extends Component {
                                     <tr>
                                         <td><span class="badge text-bg-success">POST</span></td>
                                         <td><code>/api/v1/apps/{id}/payments/{payment_id}/media_upload</code></td>
-                                        <td>Upload the photos and video, kept 3 days. Multipart: <code>files</code>. Needs S3</td>
+                                        <td>Upload the photos and video, kept 3 days. Multipart: <code>images</code>, <code>video</code>. Needs S3</td>
                                         <td><span class="badge text-bg-warning">Authorization</span></td>
                                     </tr>
                                 </tbody>

@@ -148,7 +148,7 @@
 
 ### Photo App API (WPF desktop app)
 
-The desktop app of PJ_PhotoApp connects to this module by changing only its `API_URL` (keep the `/` at the end).
+The desktop app of PJ_PhotoApp connects to this module with its branch `feat/odoo-api`; `config/server.txt` next to the app holds the address of the Odoo server.
 `controllers/app_api.py` serves `/api/v1/apps/...` and `/api/v1/apps_status/...` with the same names, types and
 error texts as PJ_PhotoApp; the app reads JSON strictly, so compare with PJ_PhotoApp before changing an answer.
 The list is in Configuration > API Reference. The `/api/v1/photobooth/...` endpoints are the first version and still work.

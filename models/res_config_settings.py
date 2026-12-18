@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
-from odoo import fields, models, api
+from odoo import _, api, fields, models
+
+from ..tools import test_data
 
 
 class ResConfigSettings(models.TransientModel):
@@ -40,3 +42,35 @@ class ResConfigSettings(models.TransientModel):
         ICP.set_param('isd_photobooth.s3_endpoint_url', self.photobooth_s3_endpoint_url or '')
         ICP.set_param('isd_photobooth.s3_public_base_url', self.photobooth_s3_public_base_url or '')
         ICP.set_param('isd_photobooth.s3_use_ssl', str(self.photobooth_s3_use_ssl))
+
+    # ------------------------------------------------------------------
+    # Test data
+    # ------------------------------------------------------------------
+
+    def action_photobooth_create_test_data(self):
+        self.env.user._is_system() or self._raise_not_admin()
+        booth = test_data.create_test_data(self.env)
+        return self._photobooth_notify(
+            _('Test booth ready. Type the code %(code)s in the photo app. '
+              '%(layouts)s layouts, %(themes)s themes; promo codes %(first)s to '
+              '%(last)s take 100%% off, once each.',
+              code=booth.code, layouts=len(booth.layout_ids), themes=len(booth.theme_ids),
+              first=test_data.PROMO_CODES[0], last=test_data.PROMO_CODES[-1]),
+            'success', sticky=True)
+
+    def action_photobooth_delete_test_data(self):
+        self.env.user._is_system() or self._raise_not_admin()
+        test_data.delete_test_data(self.env)
+        return self._photobooth_notify(_('Test data deleted.'), 'info')
+
+    def _raise_not_admin(self):
+        from odoo.exceptions import AccessError
+        raise AccessError(_('Only administrators can do this.'))
+
+    @staticmethod
+    def _photobooth_notify(message, kind, sticky=False):
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {'message': message, 'type': kind, 'sticky': sticky},
+        }

@@ -51,6 +51,21 @@
                             </div>
                         </setting>
                     </block>
+                    <block title="Test Data" name="photobooth_test_data">
+                        <setting string="Test booth"
+                                 help="A booth with the code ISDTEST01, a layout for every print template, 3 themes with frames and promo codes TEST001 to TEST020 (100% off). Everything is named [TEST]; creating again replaces it.">
+                            <div class="mt8">
+                                <button name="action_photobooth_create_test_data" type="object"
+                                        string="Create test data" class="btn-primary"
+                                        icon="fa-magic" groups="base.group_system"
+                                        confirm="Create the test booth? Test data made before, and the sessions of the test booth, are replaced."/>
+                                <button name="action_photobooth_delete_test_data" type="object"
+                                        string="Delete test data" class="btn-secondary ms-2"
+                                        icon="fa-trash" groups="base.group_system"
+                                        confirm="Delete the test booth, its layouts, themes, frames, promo codes and sessions?"/>
+                            </div>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

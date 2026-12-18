@@ -2146,3 +2146,56 @@ msgstr "Cấu hình S3"
 #: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
 msgid "S3 Storage"
 msgstr "Lưu trữ S3"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "Test Data"
+msgstr "Dữ liệu test"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "Test booth"
+msgstr "Máy test"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "A booth with the code ISDTEST01, a layout for every print template, 3 themes with frames and promo codes TEST001 to TEST020 (100% off). Everything is named [TEST]; creating again replaces it."
+msgstr "Một máy với code ISDTEST01, mỗi mẫu in một layout, 3 chủ đề có khung và mã khuyến mãi TEST001 đến TEST020 (giảm 100%). Mọi thứ đều có chữ [TEST]; tạo lại sẽ thay bản cũ."
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "Create test data"
+msgstr "Tạo dữ liệu test"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "Delete test data"
+msgstr "Xoá dữ liệu test"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "Create the test booth? Test data made before, and the sessions of the test booth, are replaced."
+msgstr "Tạo máy test? Dữ liệu test tạo trước đó và các lượt chụp của máy test sẽ bị thay."
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.res_config_settings_view_form_photobooth
+msgid "Delete the test booth, its layouts, themes, frames, promo codes and sessions?"
+msgstr "Xoá máy test cùng layout, chủ đề, khung, mã khuyến mãi và các lượt chụp của nó?"
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/res_config_settings.py:0
+msgid "Test booth ready. Type the code %(code)s in the photo app. %(layouts)s layouts, %(themes)s themes; promo codes %(first)s to %(last)s take 100%% off, once each."
+msgstr "Máy test đã sẵn sàng. Nhập code %(code)s trên app chụp. %(layouts)s layout, %(themes)s chủ đề; mã khuyến mãi %(first)s đến %(last)s giảm 100%%, mỗi mã dùng một lần."
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/res_config_settings.py:0
+msgid "Test data deleted."
+msgstr "Đã xoá dữ liệu test."
+
+#. module: isd_photobooth
+#. odoo-python
+#: code:addons/isd_photobooth/models/res_config_settings.py:0
+msgid "Only administrators can do this."
+msgstr "Chỉ quản trị viên mới làm được việc này."

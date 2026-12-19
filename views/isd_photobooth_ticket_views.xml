@@ -106,6 +106,7 @@
 
     <!-- Action -->
     <record id="action_isd_photobooth_ticket" model="ir.actions.act_window">
+        <field name="path">photobooth-tickets</field>
         <field name="name">Support Tickets</field>
         <field name="res_model">isd.photobooth.ticket</field>
         <field name="view_mode">list,form</field>

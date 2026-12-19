@@ -84,6 +84,7 @@
 
     <!-- Action -->
     <record id="action_isd_photobooth_audit_log" model="ir.actions.act_window">
+        <field name="path">photobooth-audit-log</field>
         <field name="name">Audit Log</field>
         <field name="res_model">isd.photobooth.audit.log</field>
         <field name="view_mode">list,form</field>

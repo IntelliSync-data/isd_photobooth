@@ -2199,3 +2199,13 @@ msgstr "Đã xoá dữ liệu test."
 #: code:addons/isd_photobooth/models/res_config_settings.py:0
 msgid "Only administrators can do this."
 msgstr "Chỉ quản trị viên mới làm được việc này."
+
+#. module: isd_photobooth
+#: model:ir.model.fields,field_description:isd_photobooth.field_isd_photobooth_transaction__medias_html
+msgid "Photos and Video"
+msgstr "Ảnh và video"
+
+#. module: isd_photobooth
+#: model_terms:ir.ui.view,arch_db:isd_photobooth.view_isd_photobooth_transaction_form
+msgid "No photo uploaded yet."
+msgstr "Chưa có ảnh nào được tải lên."

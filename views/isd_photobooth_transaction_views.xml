@@ -63,9 +63,11 @@
                     <notebook>
                         <page string="Media" name="media">
                             <group>
-                                <field name="medias"/>
                                 <field name="medias_expired_at"/>
                             </group>
+                            <field name="medias" invisible="1"/>
+                            <field name="medias_html" readonly="1" invisible="not medias"/>
+                            <div class="text-muted" invisible="medias">No photo uploaded yet.</div>
                         </page>
                         <page string="Promo" name="promo">
                             <group>
@@ -153,6 +155,7 @@
     </record>
 
     <record id="action_isd_photobooth_statistics" model="ir.actions.act_window">
+        <field name="path">photobooth-statistics</field>
         <field name="name">Statistics</field>
         <field name="res_model">isd.photobooth.transaction</field>
         <field name="view_mode">graph,pivot,list,form</field>

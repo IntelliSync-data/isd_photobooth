@@ -3,6 +3,8 @@
 import uuid
 from datetime import timedelta
 
+from markupsafe import Markup, escape
+
 from odoo import models, fields, api, _
 
 from ..services.s3_service import MEDIA_LIFETIME, PhotoboothS3Service
@@ -48,6 +50,8 @@ class IsdPhotoboothTransaction(models.Model):
         ('promotion', 'Promotion'),
     ], string='Payment Provider')
     medias = fields.Json('Medias', help='List of media URLs')
+    medias_html = fields.Html(
+        'Photos and Video', compute='_compute_medias_html', sanitize=False)
     medias_expired_at = fields.Datetime('Medias Expired At')
     promotion_code = fields.Char('Promotion Code')
     promo_code_id = fields.Many2one(
@@ -110,6 +114,25 @@ class IsdPhotoboothTransaction(models.Model):
             'real_price': self.real_price + (amount or 0.0),
         })
         self.check_and_set_active()
+
+    @api.depends('medias')
+    def _compute_medias_html(self):
+        """The links of medias, with a small picture for the photos."""
+        for record in self:
+            items = []
+            for url in record.medias or []:
+                if not isinstance(url, str) or not url.startswith(('http://', 'https://', '/')):
+                    continue
+                link = escape(url)
+                name = escape(url.rsplit('/', 1)[-1])
+                if name.lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.gif')):
+                    preview = (f'<img src="{link}" alt="{name}" loading="lazy" '
+                               f'style="max-height:120px;max-width:180px" class="me-2 border"/>')
+                else:
+                    preview = '<i class="fa fa-film fa-2x me-2"/>'
+                items.append(f'<a href="{link}" target="_blank" rel="noopener" '
+                             f'class="d-inline-flex align-items-center me-3 mb-2">{preview}{name}</a>')
+            record.medias_html = Markup(''.join(items)) if items else False
 
     def _upload_medias(self, files):
         """Store the photos and video (werkzeug files) of the customer.

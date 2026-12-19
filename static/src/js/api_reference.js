@@ -6,7 +6,7 @@ import { useService } from "@web/core/utils/hooks";
 
 class ApiReferenceAction extends Component {
     static template = xml`
-        <div class="o_action container-fluid py-4">
+        <div class="o_action container-fluid py-4 h-100 overflow-auto">
             <div class="row">
                 <div class="col-12">
                     <h2 class="mb-4">PhotoBooth API Reference</h2>

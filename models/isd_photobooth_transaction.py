@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import inspect
 import uuid
 from datetime import timedelta
 
@@ -9,6 +10,9 @@ from odoo import models, fields, api, _
 
 from ..services.s3_service import MEDIA_LIFETIME, PhotoboothS3Service
 from ..tools.app_error import AppError
+
+# Folder of the photos in the local storage of ISD Media
+MEDIA_FOLDER = 'isd_photobooth'
 
 
 class IsdPhotoboothTransaction(models.Model):
@@ -168,8 +172,15 @@ class IsdPhotoboothTransaction(models.Model):
                 'Nowhere to keep the photos: set up S3 in the PhotoBooth settings, '
                 'or install ISD Media', 'STORAGE_NOT_CONFIGURED', 500)
         base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '').rstrip('/')
+        # In their own folder, which ISD Media empties after the days of its rule
+        folder = {}
+        if 'prefix' in inspect.signature(local.upload).parameters:  # older ISD Media: no folders
+            folder = {'prefix': MEDIA_FOLDER}
+            if 'isd.media.cleanup.rule' in self.env:
+                self.env['isd.media.cleanup.rule']._ensure_rule(
+                    MEDIA_FOLDER, MEDIA_LIFETIME // 86400)
         return [
-            base_url + local.get_url(local.upload(data, name, mime_type))
+            base_url + local.get_url(local.upload(data, name, mime_type, **folder))
             for data, name, mime_type in contents
         ]
 

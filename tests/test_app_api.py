@@ -354,5 +354,39 @@ class TestAppApi(HttpCase):
         page = self.url_open(url[url.index('/photo-download/'):])
         for name in ('image.png', 'IMG_1.JPG', 'v.mp4'):
             self.assertIn(f'https://s3/{name}', page.text)
-        with patch(f'{service}.is_configured', return_value=False):
-            self.app(path, files=files, status=500)
+        model = 'odoo.addons.isd_photobooth.models.isd_photobooth_transaction.IsdPhotoboothTransaction'
+        with patch(f'{service}.is_configured', return_value=False), \
+                patch(f'{model}._media_local_storage', return_value=None):
+            error = self.app(path, files=files, status=500)
+        self.assertEqual(error['error_code'], 'STORAGE_NOT_CONFIGURED')
+
+    def test_media_upload_without_s3(self):
+        """No S3 anywhere: the files go to the local storage of ISD Media."""
+        self.install()
+        transaction = self.pay()
+        stored = {}
+
+        class LocalStorage:
+            def upload(self, data, name, mime_type):
+                stored[f'media/{name}'] = data
+                return f'media/{name}'
+
+            def get_url(self, key):
+                return f'/isd_media/file/{key}'
+
+        service = 'odoo.addons.isd_photobooth.services.s3_service.PhotoboothS3Service'
+        model = 'odoo.addons.isd_photobooth.models.isd_photobooth_transaction.IsdPhotoboothTransaction'
+        files = [
+            ('images', ('image.png', PNG, 'image/png')),
+            ('video', ('v.mp4', b'mp4!', 'video/mp4')),
+        ]
+        with patch(f'{service}.is_configured', return_value=False), \
+                patch(f'{model}._media_local_storage', return_value=LocalStorage()):
+            result = self.app(f'payments/{transaction.id}/media_upload', files=files)
+        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url').rstrip('/')
+        self.assertEqual(stored, {'media/image.png': PNG, 'media/v.mp4': b'mp4!'})
+        self.assertEqual(transaction.medias, [
+            f'{base_url}/isd_media/file/media/image.png', f'{base_url}/isd_media/file/media/v.mp4'])
+        url = result['web_medias_url']
+        page = self.url_open(url[url.index('/photo-download/'):])
+        self.assertIn('/isd_media/file/media/image.png', page.text)

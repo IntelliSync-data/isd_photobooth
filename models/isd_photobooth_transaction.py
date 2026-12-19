@@ -124,13 +124,38 @@ class IsdPhotoboothTransaction(models.Model):
         ]
         if not contents:
             raise AppError('No file provided')
-        s3 = PhotoboothS3Service(self.env)
-        if not s3.is_configured():
-            raise AppError('S3 storage is not configured', 'S3_NOT_CONFIGURED', 500)
         self.write({
-            'medias': s3.upload_transaction_medias(contents),
+            'medias': self._store_medias(contents),
             'medias_expired_at': fields.Datetime.now() + timedelta(seconds=MEDIA_LIFETIME),
         })
+
+    def _store_medias(self, contents):
+        """Keep [(data, name, mime type)] and return their links, in order.
+
+        S3 first: the one of the photo booth settings, else the one of ISD
+        Media. Without S3, the files go to the local storage of ISD Media when
+        it is installed.
+        """
+        s3 = PhotoboothS3Service(self.env)
+        if s3.is_configured():
+            return s3.upload_transaction_medias(contents)
+        local = self._media_local_storage()
+        if local is None:
+            raise AppError(
+                'Nowhere to keep the photos: set up S3 in the PhotoBooth settings, '
+                'or install ISD Media', 'STORAGE_NOT_CONFIGURED', 500)
+        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '').rstrip('/')
+        return [
+            base_url + local.get_url(local.upload(data, name, mime_type))
+            for data, name, mime_type in contents
+        ]
+
+    def _media_local_storage(self):
+        """The local storage of ISD Media, or None when it is not installed."""
+        if 'isd.media' not in self.env:
+            return None
+        from odoo.addons.isd_media.storage import get_storage_provider
+        return get_storage_provider('local', self.env)
 
     def _get_download_url(self):
         """What the QR code on the print opens."""

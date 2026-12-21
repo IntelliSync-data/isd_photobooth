@@ -94,7 +94,7 @@
                 <filter name="status_completed" string="Completed"
                         domain="[('status', '=', 'completed')]"/>
                 <separator/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_status" string="Status"
                             context="{'group_by': 'status'}"/>
                     <filter name="group_assigned_to" string="Assigned To"

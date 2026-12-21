@@ -89,7 +89,7 @@
                 <filter name="1_1" string="Square (1:1)" domain="[('frame_type', '=', '1_1')]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_frame" string="Frame Type" context="{'group_by': 'frame_type'}"/>
                     <filter name="group_layout_type" string="Layout Type" context="{'group_by': 'layout_type'}"/>
                 </group>

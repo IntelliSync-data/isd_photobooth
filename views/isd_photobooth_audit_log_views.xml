@@ -68,7 +68,7 @@
                 <filter name="source_photobooth" string="Photobooth"
                         domain="[('source', '=', 'photobooth')]"/>
                 <separator/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_model_name" string="Model"
                             context="{'group_by': 'model_name'}"/>
                     <filter name="group_action" string="Action"

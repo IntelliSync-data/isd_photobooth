@@ -107,7 +107,7 @@
                                  ('end_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_type" string="Type" context="{'group_by': 'type'}"/>
                     <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
                 </group>

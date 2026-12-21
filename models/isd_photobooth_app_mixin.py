@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """What the records the photo app downloads have in common."""
 
+import datetime
 import hashlib
 import hmac
 import mimetypes
@@ -60,7 +61,7 @@ class IsdPhotoboothAuditMixin(models.AbstractModel):
             value = self[name]
             if field.type == 'many2one':
                 value = value.id or None
-            elif isinstance(value, fields.datetime):
+            elif isinstance(value, datetime.datetime):
                 value = fields.Datetime.to_string(value)
             elif value is False and field.type != 'boolean':
                 value = None

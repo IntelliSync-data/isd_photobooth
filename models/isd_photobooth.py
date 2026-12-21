@@ -176,9 +176,10 @@ class IsdPhotobooth(models.Model):
     active = fields.Boolean('Active', default=True)
     deleted_at = fields.Datetime('Deleted At', readonly=True, copy=False)
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(code)', 'Photo Booth code must be unique.'),
-    ]
+    _unique_code = models.Constraint(
+        'UNIQUE(code)',
+        'Photo Booth code must be unique.',
+    )
 
     # Mapping: config JSON key -> Odoo field name (text/bool fields only)
     _CONFIG_TEXT_MAP = {

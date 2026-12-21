@@ -22,10 +22,10 @@ class IsdPhotoboothLayoutLine(models.Model):
     layout_type = fields.Selection(related='layout_id.layout_type')
     price = fields.Float(related='layout_id.price')
 
-    _sql_constraints = [
-        ('unique_layout', 'UNIQUE(photobooth_id, layout_id)',
-         'This booth already has this layout.'),
-    ]
+    _unique_layout = models.Constraint(
+        'UNIQUE(photobooth_id, layout_id)',
+        'This booth already has this layout.',
+    )
 
 
 class IsdPhotoboothThemeLine(models.Model):
@@ -43,7 +43,7 @@ class IsdPhotoboothThemeLine(models.Model):
 
     background_url = fields.Char(related='theme_id.background_url')
 
-    _sql_constraints = [
-        ('unique_theme', 'UNIQUE(photobooth_id, theme_id)',
-         'This booth already has this theme.'),
-    ]
+    _unique_theme = models.Constraint(
+        'UNIQUE(photobooth_id, theme_id)',
+        'This booth already has this theme.',
+    )

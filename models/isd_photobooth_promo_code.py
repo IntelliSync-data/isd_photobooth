@@ -24,9 +24,10 @@ class IsdPhotoboothPromoCode(models.Model):
     deleted_on = fields.Datetime('Deleted On', readonly=True, copy=False)
     active = fields.Boolean('Active', default=True)
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(code)', 'Promo code must be unique.'),
-    ]
+    _unique_code = models.Constraint(
+        'UNIQUE(code)',
+        'Promo code must be unique.',
+    )
 
     def set_used(self):
         """Mark this promo code as used, record time, and update promotion counter."""

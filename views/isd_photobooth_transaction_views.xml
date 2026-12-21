@@ -108,7 +108,7 @@
                         domain="[('date', '&gt;=', context_today().strftime('%%Y-%%m-01'))]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_photo_app" string="Photo Booth" context="{'group_by': 'photo_app_id'}"/>
                     <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
                     <filter name="group_payment_provider" string="Payment Provider" context="{'group_by': 'payment_provider'}"/>

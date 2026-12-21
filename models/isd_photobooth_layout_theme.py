@@ -23,10 +23,10 @@ class IsdPhotoboothLayoutTheme(models.Model):
         string='Background Layouts'
     )
 
-    _sql_constraints = [
-        ('unique_theme_layout', 'UNIQUE(theme_id, layout_id)',
-         'Theme + Layout combination must be unique.'),
-    ]
+    _unique_theme_layout = models.Constraint(
+        'UNIQUE(theme_id, layout_id)',
+        'Theme + Layout combination must be unique.',
+    )
 
     def _get_photobooths(self):
         return self.layout_id._get_photobooths()

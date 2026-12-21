@@ -45,7 +45,7 @@
                 <filter name="3_2" string="3:2" domain="[('frame_type', '=', '3_2')]"/>
                 <filter name="2_3" string="2:3" domain="[('frame_type', '=', '2_3')]"/>
                 <filter name="1_1" string="1:1" domain="[('frame_type', '=', '1_1')]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_frame" string="Frame Type" context="{'group_by': 'frame_type'}"/>
                 </group>
             </search>

@@ -227,7 +227,7 @@
                 <filter name="not_installed" string="Not Installed" domain="[('status', '=', 'not_yet')]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
                     <filter name="group_location" string="Group" context="{'group_by': 'group_id'}"/>
                 </group>

@@ -27,7 +27,7 @@
                 <filter name="status_used" string="Used" domain="[('status', '=', 'used')]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_promotion" string="Promotion" context="{'group_by': 'promotion_id'}"/>
                     <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
                 </group>

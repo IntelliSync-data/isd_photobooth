@@ -71,10 +71,10 @@ class IsdPhotoboothTransaction(models.Model):
         store=True, readonly=True,
     )
 
-    _sql_constraints = [
-        ('unique_transaction_id', 'UNIQUE(transaction_id)',
-         'Transaction ID must be unique.'),
-    ]
+    _unique_transaction_id = models.Constraint(
+        'UNIQUE(transaction_id)',
+        'Transaction ID must be unique.',
+    )
 
     @api.model_create_multi
     def create(self, vals_list):
